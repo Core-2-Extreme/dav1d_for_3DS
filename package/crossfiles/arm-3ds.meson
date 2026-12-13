@@ -1,18 +1,16 @@
 #Start of 3ds branch modification.
 [binaries]
 c = '/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc'
-cpp = '/opt/devkitpro/devkitARM/bin/arm-none-eabi-g++'
 ar = '/opt/devkitpro/devkitARM/bin/arm-none-eabi-ar'
 strip = '/opt/devkitpro/devkitARM/bin/arm-none-eabi-strip'
-pkg-config = '/opt/devkitpro/extra_lib/lib/pkgconfig'
-windres = '/opt/devkitpro/devkitARM/bin/arm-none-eabi-windres'
 
-[properties]
-needs_exe_wrapper = true
+[built-in options]
+c_args = [ '-D_POSIX_C_SOURCE=200112', '-march=armv6k', '-mfloat-abi=hard', '-mtune=mpcore', '-mtp=cp15', '-O3', ]
+c_link_args = [ '-specs=3dsx.specs', '-L/opt/devkitpro/extra_lib/lib', '-lctru', ]
 
 [host_machine]
 system = '3ds'
 cpu_family = 'arm'
+cpu = 'armv6k'
 endian = 'little'
-cpu = 'arm'
 #End of 3ds branch modification.
