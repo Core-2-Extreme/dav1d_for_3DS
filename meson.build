@@ -27,11 +27,18 @@ project('dav1d', ['c'],
     default_options: ['c_std=c99',
                       'warning_level=2',
                       'buildtype=release',
+#Start of 3ds branch modification.
+#                      'b_ndebug=if-release'],
+
                       'b_ndebug=if-release',
                       'prefix=/opt/devkitpro/extra_lib'],
+#End of 3ds branch modification.
     meson_version: '>= 0.49.0')
+
+#Start of 3ds branch modification.
 add_project_link_arguments('-mfloat-abi=hard', '-L/opt/devkitpro/extra_lib/lib', '-specs=3dsx.specs', ' -lctru', language : 'c')
 add_project_arguments('-mfloat-abi=hard', '-mtune=mpcore', '-mtp=cp15', '-D_POSIX_THREADS', '-march=armv6k', language : 'c')
+#End of 3ds branch modification.
 
 dav1d_src_root = meson.current_source_dir()
 cc = meson.get_compiler('c')
@@ -152,7 +159,11 @@ if host_machine.system() == 'windows'
     rc_data.set('API_VERSION_REVISION', dav1d_api_version_revision)
     rc_data.set('COPYRIGHT_YEARS', '2018-2025')
 else
+#End of 3ds branch modification.
+#    thread_dependency = dependency('threads')
+
     thread_dependency = []
+#Start of 3ds branch modification.
     thread_compat_dep = []
 
     rt_dependency = []

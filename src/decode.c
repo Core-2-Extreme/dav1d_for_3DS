@@ -2747,6 +2747,7 @@ int dav1d_decode_tile_sbrow(Dav1dTaskContext *const t) {
            check_trailing_bits_after_symbol_coder(&ts->msac);
 }
 
+//Start of 3ds branch modification.
 //For debug graph.
 __attribute__((weak)) void dav1d_worker_task_start(const void* frame_handle);
 __attribute__((weak)) void dav1d_worker_task_end(const void* frame_handle);
@@ -2758,10 +2759,13 @@ __attribute__((weak)) void dav1d_worker_task_end(const void* frame_handle)
 {
     (void)frame_handle;
 }
+//End of 3ds branch modification.
 
 int dav1d_decode_frame_init(Dav1dFrameContext *const f) {
+//Start of 3ds branch modification.
     if(f->c->n_tc > 1)
         dav1d_worker_task_start((const void*)f);
+//End of 3ds branch modification.
 
     const Dav1dContext *const c = f->c;
     int retval = DAV1D_ERR(ENOMEM);
@@ -3296,8 +3300,10 @@ void dav1d_decode_frame_exit(Dav1dFrameContext *const f, int retval) {
         dav1d_data_unref_internal(&f->tile[i].data);
     f->task_thread.retval = retval;
 
+//Start of 3ds branch modification.
     if(f->c->n_tc > 1)
         dav1d_worker_task_end((const void*)f);
+//End of 3ds branch modification.
 }
 
 int dav1d_decode_frame(Dav1dFrameContext *const f) {

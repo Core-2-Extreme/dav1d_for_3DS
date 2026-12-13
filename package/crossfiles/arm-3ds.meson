@@ -1,3 +1,4 @@
+#Start of 3ds branch modification.
 [binaries]
 c = '/opt/devkitpro/devkitARM/bin/arm-none-eabi-gcc'
 cpp = '/opt/devkitpro/devkitARM/bin/arm-none-eabi-g++'
@@ -14,3 +15,4 @@ system = '3ds'
 cpu_family = 'arm'
 endian = 'little'
 cpu = 'arm'
+#End of 3ds branch modification.

@@ -2,17 +2,29 @@
 
 option('bitdepths',
     type: 'array',
+#Start of 3ds branch modification.
+#    choices: ['8', '16'],
+
     choices: ['8'],
+#End of 3ds branch modification.
     description: 'Enable only specified bitdepths')
 
 option('enable_asm',
     type: 'boolean',
+#Start of 3ds branch modification.
+#    value: true,
+
     value: false,
+#End of 3ds branch modification.
     description: 'Build asm files, if available')
 
 option('enable_tools',
     type: 'boolean',
+#Start of 3ds branch modification.
+#    value: true,
+
     value: false,
+#End of 3ds branch modification.
     description: 'Build dav1d cli tools')
 
 option('enable_examples',
@@ -22,7 +34,11 @@ option('enable_examples',
 
 option('enable_tests',
     type: 'boolean',
+#Start of 3ds branch modification.
+#    value: true,
+
     value: false,
+#End of 3ds branch modification.
     description: 'Build dav1d tests')
 
 option('enable_seek_stress',
@@ -37,7 +53,11 @@ option('enable_docs',
 
 option('logging',
     type: 'boolean',
+#Start of 3ds branch modification.
+#    value: true,
+
     value: false,
+#End of 3ds branch modification.
     description: 'Print error log messages using the provided callback function')
 
 option('testdata_tests',
